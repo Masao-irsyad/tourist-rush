@@ -34,4 +34,12 @@ export const handler=async e=>{try{
  else if(carrying&&destinations.some(([a,c])=>a===x&&c===y)){carrying=false;score+=100;deliveries+=1}
  const {error}=await s.from('rush_players').update({x,y,carrying,score,deliveries,updated_at:new Date().toISOString()}).eq('id',id).eq('room_id',room);if(error)throw error;return response(200,{x,y,carrying,score,deliveries});}
  const data=await board(s,room);return response(200,{room:r.id,status:r.status,ends_at:r.ends_at, ...data});
- }catch(err){return response(500,{error:'Server error',detail:process.env.NODE_ENV==='development'?String(err):undefined})}};
+}catch(err){
+  console.error('TOURIST RUSH API ERROR:', err);
+  return response(500,{
+    error:'Server error',
+    detail:process.env.NODE_ENV==='development'
+      ? String(err)
+      : undefined
+  });
+}
